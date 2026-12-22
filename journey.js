@@ -1,4 +1,4 @@
-/* The 3D walk: doors, corridor, mehendi, haldi, sangeet, mandap, night sky.
+/* The 3D walk: doors, corridor, bastagi, sangeet, haldi, mandap, night sky.
    startJourney({canvas, keys}) -> {open, resize, stop, play, frame}. Needs global THREE (r160). */
 function startJourney({canvas, onZone}) {
   const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z), rnd = (a, b) => a + Math.random() * (b - a);
@@ -67,7 +67,7 @@ function startJourney({canvas, onZone}) {
     for (let i = -1; i <= 1; i += 2) for (let k = 0; k < 5; k++) string(i * (HW + 1.35 + k * .42), H - .5, z + .5, 2.2 + (k % 2) * .8, cols, .26);
     swag(V(-HW - .9, H - .55, z + .5), V(0, H - .55, z + .5), .6, cols); swag(V(0, H - .55, z + .5), V(HW + .9, H - .55, z + .5), .6, cols)};
   const W1 = wallTex('#a3114a', '#6d0a30', '#e8ab3a'), W2 = wallTex('#17613a', '#0c4026', '#f2c14a'), W3 = wallTex('#d98207', '#a84d00', '#fff0b0'), W4 = wallTex('#6a1a86', '#3f0b57', '#ff9ac4'), W5 = wallTex('#f3ddd0', '#d9648d', '#d79a35');
-  archWall(0, 10, 7.6, W1, 'oyo', 0xffb347); archWall(-13, 7, 7, W2, 'yyp', 0xffd36b); archWall(-27, 7, 7, W3, 'oy', 0xffe08a); archWall(-41, 7, 7, W4, 'pwp', 0xff7ac0); archWall(-54, 7, 7, W5, 'wpw', 0xffc27a);
+  archWall(0, 10, 7.6, W1, 'oyo', 0xffb347); archWall(-13, 7, 7, W2, 'yyp', 0xffd36b); archWall(-27, 7, 7, W4, 'pwp', 0xff7ac0); archWall(-41, 7, 7, W3, 'oy', 0xffe08a); archWall(-54, 7, 7, W5, 'wpw', 0xffc27a);
 
   /* floor, runner, rangoli */
   const tiles = paint(512, 512, (g, w) => {g.fillStyle = '#2b0719'; g.fillRect(0, 0, w, w); g.fillStyle = '#360a21'; g.fillRect(0, 0, w / 2, w / 2); g.fillRect(w / 2, w / 2, w / 2, w / 2); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) lotus(g, i * 128 + 64, j * 128 + 64, 46, '#6b3420', '#4a1224'); g.strokeStyle = '#6b3420'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) {g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, w); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke()}}); tiles.wrapS = tiles.wrapT = T.RepeatWrapping; tiles.repeat.set(54, 69); tiles.anisotropy = 8;
@@ -86,7 +86,7 @@ function startJourney({canvas, onZone}) {
   const colG = lathe([[.42, 0], [.42, .16], [.33, .2], [.36, .34], [.24, .42], [.3, .62], [.31, .78], [.2, 1], [.17, 1.1], [.19, 1.16], [.17, 1.22], [.165, 3.7], [.2, 3.78], [.17, 3.84], [.24, 4.02], [.3, 4.12], [.22, 4.2], [.36, 4.42], [.4, 4.5], [.4, 4.62]], 18);
   const cols = []; for (const z of [-2.8, -6.2, -9.6, -16.4, -19.9, -23.4, -30.4, -33.9, -37.4, -44.4, -47.6, -50.8]) for (const x of [-3.15, 3.15]) cols.push([x, 0, z]);
   inst(colG, stone, cols); inst(new T.TorusGeometry(.2, .035, 8, 20).rotateX(Math.PI / 2), gold, cols.flatMap(([x, , z]) => [[x, 1.16, z], [x, 3.78, z], [x, .2, z, 1.75]]));
-  const zoneCols = z => z > -13 ? 'oy' : z > -27 ? 'yp' : z > -41 ? 'oy' : 'pw';
+  const zoneCols = z => z > -13 ? 'oy' : z > -27 ? 'yp' : z > -41 ? 'pw' : 'oy';
   cols.forEach(([x, , z]) => {const c = zoneCols(z); for (let i = 0; i < 26; i++) {const a = i * .62; fl(x + Math.cos(a) * .27, 1.3 + i * .092, z + Math.sin(a) * .27, .2, c[Math.floor(i / 2) % 2])} for (let k = 0; k < 8; k++) fl(x + Math.cos(k * .785) * .42, 4.62, z + Math.sin(k * .785) * .42, .33, c[k % 2])});
   for (let i = 0; i < cols.length - 2; i++) {const [x, , z] = cols[i], z2 = cols[i + 2][2]; if (z - z2 < 4) swag(V(x, 4.5, z), V(x, 4.5, z2), .75, zoneCols(z), .24)}
   const potG = lathe([[0, 0], [.2, 0], [.24, .05], [.4, .22], [.44, .42], [.36, .62], [.2, .72], [.19, .8], [.3, .88], [.28, .9], [0, .9]], 24), pots = [];
@@ -98,26 +98,26 @@ function startJourney({canvas, onZone}) {
 
   /* shamiana ceiling, colour by room */
   const cloth = (w, d, sag, c1, c2, z, y) => {const nx = 26, g = new T.PlaneGeometry(w, d, nx, 5), p = g.attributes.position, c = new Float32Array(p.count * 3), A = new T.Color(c1), B = new T.Color(c2); for (let i = 0; i < p.count; i++) {const x = p.getX(i) / (w / 2), v = p.getY(i) / d + .5; const yy = -sag * (1 - Math.pow(Math.abs(Math.sin(x * Math.PI)), .8)) * (Math.abs(x) < .001 ? 1 : 1) + .22 * Math.sin(v * Math.PI) ; p.setXYZ(i, x * w / 2, yy, v * d); const m = Math.round((x + 1) * 13) % 2 ? A : B, k = .75 + .35 * Math.abs(Math.sin(x * Math.PI)); c.set([m.r * k, m.g * k, m.b * k], i * 3)} g.setAttribute('color', new T.BufferAttribute(c, 3)); g.computeVertexNormals(); const M = std({vertexColors: true, side: T.DoubleSide, roughness: .6, emissive: 0xffffff, emissiveIntensity: .02}); return add(g, M, 0, y, z)};
-  const ROOM = [[-1.2, -12, 0xd31a5e, 0xffb027], [-14, -26, 0x2c9a58, 0xffd24a], [-28, -40, 0xff9d0a, 0xffe27a], [-42, -53, 0x8d2bb8, 0xff5ba4]];
-  ROOM.forEach(([a, b, c, d], r) => {const n = 4, w = (a - b) / n; for (let i = 0; i < n; i++) {cloth(6.6, w * .8, .95, i % 2 ? c : d, i % 2 ? d : c, b + i * w + w * .1, 6.5); for (let k = -3; k <= 3; k++) if (r !== 3 || k) {const x = k * .98; lamp(x, 5.55 + .8 * Math.abs(Math.sin(k)), b + i * w, .34, r === 3 ? 0xff8fd0 : 0xffc46b, .4)}}});
+  const ROOM = [[-1.2, -12, 0xd31a5e, 0xffb027], [-14, -26, 0x2c9a58, 0xffd24a], [-28, -40, 0x8d2bb8, 0xff5ba4], [-42, -53, 0xff9d0a, 0xffe27a]];
+  ROOM.forEach(([a, b, c, d], r) => {const n = 4, w = (a - b) / n; for (let i = 0; i < n; i++) {cloth(6.6, w * .8, .95, i % 2 ? c : d, i % 2 ? d : c, b + i * w + w * .1, 6.5); for (let k = -3; k <= 3; k++) if (r !== 2 || k) {const x = k * .98; lamp(x, 5.55 + .8 * Math.abs(Math.sin(k)), b + i * w, .34, r === 2 ? 0xff8fd0 : 0xffc46b, .4)}}});
 
   /* chandeliers */
   const spin = []; const chandelier = (x, y, z, s) => {const g = new T.Group(); g.position.set(x, y, z); [[.95, 0], [.66, .34], [.36, .66]].forEach(([r, h]) => {const t = new T.Mesh(new T.TorusGeometry(r * s, .03 * s, 8, 40), gold); t.rotation.x = Math.PI / 2; t.position.y = h * s; g.add(t); const n = Math.round(r * 16); for (let i = 0; i < n; i++) {const a = i / n * 6.2832; lamp(x + Math.cos(a) * r * s, y + (h + .1) * s, z + Math.sin(a) * r * s, .3 * s, 0xffd693, .5); for (let k = 1; k < 6; k++) lamp(x + Math.cos(a) * r * s * (1 - k * .07), y + (h - k * .1) * s, z + Math.sin(a) * r * s * (1 - k * .07), .2 * s, 0xfff0d2, 1)}}); const st = new T.Mesh(lathe([[.02, 1.9], [.03, 1], [.11, .92], [.05, .8], [.14, .6], [.06, .4], [.16, .1], [.05, -.2], [0, -.34]].map(([a, b]) => [a * s, b * s]).reverse(), 14), gold); g.add(st); S.add(g)};
   chandelier(0, 4.15, -6, 1); chandelier(0, 4.3, -10, .7); chandelier(0, 4.3, -51, .75);
 
-  /* mehendi: painted umbrellas */
+  /* bastagi: painted umbrellas */
   const brolly = (x, y, z, s, c) => {const n = 16, g = new T.ConeGeometry(s, s * .5, n, 1, true).toNonIndexed(), P = g.attributes.position, C = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) {const k = new T.Color(c[Math.floor(i / 6) % c.length]); C.set([k.r, k.g, k.b], i * 3)} g.setAttribute('color', new T.BufferAttribute(C, 3)); const m = add(g, std({vertexColors: true, side: T.DoubleSide, emissive: 0x442200, emissiveIntensity: .5}), x, y, z); spin.push([m, .25]); for (let i = 0; i < n; i++) {const a = i / n * 6.2832; fl(x + Math.cos(a) * s, y - s * .28, z + Math.sin(a) * s, .13, 'y')} string(x, y - s * .1, z, s * .75, 'yp', .16); lamp(x, y - s * .35, z, .9, 0xffc060, .2)};
   [[-1.5, 4.5, -16.4], [1.5, 4.9, -17.6], [0, 5, -19.6], [-1.7, 4.4, -21], [1.6, 4.5, -22.6], [-.3, 4.9, -24]].forEach(([x, y, z], i) => brolly(x, y, z, i % 2 ? .72 : .92, [[0xe8246c, 0xffc62e], [0x1fa35c, 0xfff0c4], [0xff7a1a, 0xffe06b]][i % 3]));
 
   /* haldi: marigold curtains and floating bowls */
-  for (const z of [-29.4, -32, -34.8, -37.6]) for (let k = 0; k < 13; k++) {const x = -3 + k * .5, e = Math.abs(x) / 3; string(x, 5.75, z, .5 + e * e * 2.7 + (k % 2) * .25, k % 2 ? 'o' : 'y', .23)}
-  const urli = lathe([[0, 0], [.4, 0], [.62, .1], [.72, .24], [.76, .26], [.7, .22], [0, .18]], 28); const ul = [[-2.3, 0, -31.2], [2.3, 0, -31.2], [-2.3, 0, -36], [2.3, 0, -36]]; inst(urli, gold, ul); ul.forEach(([x, , z]) => {for (let i = 0; i < 22; i++) {const a = i * 2.4, r = Math.sqrt(i / 22) * .58; fl(x + Math.cos(a) * r, .3, z + Math.sin(a) * r, .24, 'oyr'[i % 3])} lamp(x, .5, z, .6, 0xffa030, 1)});
+  for (const z of [-43.2, -45.4, -47.6, -49.6]) for (let k = 0; k < 13; k++) {const x = -3 + k * .5, e = Math.abs(x) / 3; string(x, 5.75, z, .5 + e * e * 2.7 + (k % 2) * .25, k % 2 ? 'o' : 'y', .23)}
+  const urli = lathe([[0, 0], [.4, 0], [.62, .1], [.72, .24], [.76, .26], [.7, .22], [0, .18]], 28); const ul = [[-2.3, 0, -46], [2.3, 0, -46], [-2.3, 0, -49.2], [2.3, 0, -49.2]]; inst(urli, gold, ul); ul.forEach(([x, , z]) => {for (let i = 0; i < 22; i++) {const a = i * 2.4, r = Math.sqrt(i / 22) * .58; fl(x + Math.cos(a) * r, .3, z + Math.sin(a) * r, .24, 'oyr'[i % 3])} lamp(x, .5, z, .6, 0xffa030, 1)});
 
   /* sangeet: mirror ball and moving beams */
-  const ball = add(new T.IcosahedronGeometry(.62, 5), std({color: 0xffffff, metalness: 1, roughness: .16, flatShading: true, envMapIntensity: 3.4, emissive: 0x7a3a80, emissiveIntensity: .35}), 0, 4.35, -46.4); spin.push([ball, .5]);
+  const ball = add(new T.IcosahedronGeometry(.62, 5), std({color: 0xffffff, metalness: 1, roughness: .16, flatShading: true, envMapIntensity: 3.4, emissive: 0x7a3a80, emissiveIntensity: .35}), 0, 4.35, -33); spin.push([ball, .5]);
   const beams = [], bM = c => new T.ShaderMaterial({uniforms: {c: {value: new T.Color(c)}, a: U.party}, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying float h;void main(){h=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform float a;varying float h;void main(){gl_FragColor=vec4(c,a*.2*h*h);}'});
-  for (let i = 0; i < 8; i++) {const g = new T.ConeGeometry(.75, 7, 20, 1, true).translate(0, -3.5, 0), m = add(g, bM([0xff3d94, 0xb04dff, 0xffb03a, 0x4fc3ff][i % 4]), (i % 2 ? 1 : -1) * 2.7, 5.9, -43.6 - Math.floor(i / 2) * 2.2); beams.push(m)}
-  for (let i = 0; i < 90; i++) {const a = rnd(0, 6.28), b = rnd(-1, 1), r = rnd(1.4, 3); lamp(Math.cos(a) * r, 3 + b * 2.6, -46.4 + Math.sin(a) * r * 1.7, .16, [0xff9ad0, 0xffe0a0, 0xc79aff][i % 3], 1.6)}
+  for (let i = 0; i < 8; i++) {const g = new T.ConeGeometry(.75, 7, 20, 1, true).translate(0, -3.5, 0), m = add(g, bM([0xff3d94, 0xb04dff, 0xffb03a, 0x4fc3ff][i % 4]), (i % 2 ? 1 : -1) * 2.7, 5.9, -29.8 - Math.floor(i / 2) * 2.4); beams.push(m)}
+  for (let i = 0; i < 90; i++) {const a = rnd(0, 6.28), b = rnd(-1, 1), r = rnd(1.4, 3); lamp(Math.cos(a) * r, 3 + b * 2.6, -33 + Math.sin(a) * r * 1.7, .16, [0xff9ad0, 0xffe0a0, 0xc79aff][i % 3], 1.6)}
 
   /* trees wrapped in fairy lights, either side of the hall */
   for (const s of [-1, 1]) for (let z = -4, i = 0; z > -84; z -= 6.4, i++) {const x = s * (7.6 + (i % 3) * 1.3), h = 2.6 + (i % 2) * .5; for (let k = 0; k < 9; k++) lamp(x + Math.cos(k * 1.3) * .16, .3 + k * h / 9, z + Math.sin(k * 1.3) * .16, .24, 0xffc877, .5); const n = phone ? 34 : 70; for (let k = 0; k < n; k++) {const y = 1 - 2 * (k + .5) / n, r = Math.sqrt(1 - y * y), a = k * 2.4; lamp(x + Math.cos(a) * r * 1.7, h + 1.5 + y * 1.45, z + Math.sin(a) * r * 1.7, .5, i % 3 === 1 ? 0xff9cc0 : 0xffc877, .8)}}
@@ -180,7 +180,7 @@ function startJourney({canvas, onZone}) {
   const at = s => {if (!keys.length) return goal; if (s <= keys[0].s) return keys[0]; for (let i = 1; i < keys.length; i++) if (s <= keys[i].s) {const a = keys[i - 1], b = keys[i]; let u = (s - a.s) / (b.s - a.s || 1); u = u * .6 + u * u * (3 - 2 * u) * .4; return {z: a.z + (b.z - a.z) * u, y: a.y + (b.y - a.y) * u, p: a.p + (b.p - a.p) * u, m: (a.m || 0) + ((b.m || 0) - (a.m || 0)) * u}} return keys[keys.length - 1]};
   const smooth = (a, b, x) => {x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)};
   const render = () => {const t = clock; U.t.value = t; const walk = Math.sin(cur.z * 1.7) * .035; cam.position.set(Math.sin(cur.z * .85) * .07 + mx * .35, cur.y + walk, cur.z); cam.rotation.set(cur.p + (cam.aspect > 1 ? .1 * U.sky.value : 0), -mx * .05, 0); U.cam.value.copy(cam.position);
-    lampA.position.set(1.2, 3.6, cur.z - 4); lampB.position.set(-1.6, 2.6, cur.z - 8); const z = cur.z; const col = z > -13 ? 0xff8f5c : z > -27 ? 0xb8ff8a : z > -41 ? 0xffc02e : z > -54 ? 0xd050ff : 0xff8a4c; lampB.color.lerp(new T.Color(col), .08); U.party.value = smooth(-34, -42, z) * (1 - smooth(-54, -58, z));
+    lampA.position.set(1.2, 3.6, cur.z - 4); lampB.position.set(-1.6, 2.6, cur.z - 8); const z = cur.z; const col = z > -13 ? 0xff8f5c : z > -27 ? 0xb8ff8a : z > -41 ? 0xd050ff : z > -54 ? 0xffc02e : 0xff8a4c; lampB.color.lerp(new T.Color(col), .08); U.party.value = smooth(-20, -28, z) * (1 - smooth(-39, -43, z));
     beams.forEach((b, i) => {b.rotation.z = Math.sin(t * .9 + i * 1.3) * .55 + (i % 2 ? -.35 : .35); b.rotation.x = Math.cos(t * .7 + i) * .4}); spin.forEach(([m, v], i) => {m.rotation.y = t * v + i}); fire.rotation.y = 0;
     const a = opened * 1.72; leaf[0].rotation.y = a; leaf[1].rotation.y = -a; flood.material.opacity = smooth(0, .4, opened) * (1 - smooth(1.2, -2.5, z) * .0) * Math.max(0, 1 - smooth(5, -.5, z)) * .95 + (opened > 0 && opened < 1 ? .12 : 0); U.sky.value = smooth(-56, -61, z); U.morph.value = cur.m || 0; R.render(S, cam)};
   const loop = n => {if (!running) return; requestAnimationFrame(loop); const raw = (n - last) / 1000; last = n; const dt = Math.min(.05, Math.max(0, raw)); clock += dt;
@@ -193,5 +193,5 @@ function startJourney({canvas, onZone}) {
   resize();
   return {resize, setKeys: k => {keys = k}, play() {if (!running) {running = true; last = performance.now(); requestAnimationFrame(loop)}}, stop() {running = false},
     open(fast, inside) {return new Promise(done => {if (fast) {opened = 1; cur = {...at(scrollY + innerHeight / 2)}; U.petals.value = 1; return done()} let e = 0; const from = {...cur}; anim = dt => {e += dt; const d = smooth(0, 2.3, e), w = smooth(.7, 4.1, e), g = at(scrollY + innerHeight / 2); opened = d; cur.z = from.z + (g.z - from.z) * w; cur.y = from.y + (g.y - from.y) * w; cur.p = from.p + (g.p - from.p) * w; U.petals.value = .35 + .65 * smooth(.6, 2, e); if (e < .1) U.burst.value = 1.5; if (inside && e > 2.5) {inside(); inside = null} if (e > 4.1) {anim = null; done()}}})},
-    frame(o, t = 3) {running = false; cur = {m: 0, ...o}; opened = o.open ?? 1; U.petals.value = opened; clock = t; for (let i = 0; i < 40; i++) lampB.color.lerp(new T.Color(cur.z > -13 ? 0xff8f5c : cur.z > -27 ? 0xb8ff8a : cur.z > -41 ? 0xffc02e : cur.z > -54 ? 0xd050ff : 0xff8a4c), .1); render()}, info: () => ({...R.info.render, flowers: F.length, lamps: L.length})};
+    frame(o, t = 3) {running = false; cur = {m: 0, ...o}; opened = o.open ?? 1; U.petals.value = opened; clock = t; for (let i = 0; i < 40; i++) lampB.color.lerp(new T.Color(cur.z > -13 ? 0xff8f5c : cur.z > -27 ? 0xb8ff8a : cur.z > -41 ? 0xd050ff : cur.z > -54 ? 0xffc02e : 0xff8a4c), .1); render()}, info: () => ({...R.info.render, flowers: F.length, lamps: L.length})};
 }
